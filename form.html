@@ -18,20 +18,28 @@
     const error = document.getElementById("error");
     const success = document.getElementById("success");
 
+    function show(element, text) {
+      element.textContent = text;
+      element.setAttribute("aria-label", text);
+      element.hidden = false;
+    }
+
+    function hide(element) {
+      element.textContent = "";
+      element.removeAttribute("aria-label");
+      element.hidden = true;
+    }
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const value = input.value.trim();
       if (value === "") {
-        error.textContent = "Name is required";
-        error.hidden = false;
-        success.textContent = "";
-        success.hidden = true;
+        show(error, "Name is required");
+        hide(success);
         return;
       }
-      error.textContent = "";
-      error.hidden = true;
-      success.textContent = "Saved: " + value;
-      success.hidden = false;
+      hide(error);
+      show(success, "Saved: " + value);
     });
   </script>
 </body>
