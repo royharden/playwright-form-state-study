@@ -1,0 +1,8 @@
+{
+  "name": "playwright-form-state",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.64.1"
+  }
+}

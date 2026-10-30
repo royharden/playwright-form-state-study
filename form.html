@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Name form</title>
+</head>
+<body>
+  <form id="name-form">
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="off">
+    <button id="save" type="submit">Save</button>
+  </form>
+  <div id="error" role="alert" hidden></div>
+  <div id="success" role="status" hidden></div>
+  <script>
+    const form = document.getElementById("name-form");
+    const input = document.getElementById("name");
+    const error = document.getElementById("error");
+    const success = document.getElementById("success");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (value === "") {
+        error.textContent = "Name is required";
+        error.hidden = false;
+        success.textContent = "";
+        success.hidden = true;
+        return;
+      }
+      error.textContent = "";
+      error.hidden = true;
+      success.textContent = "Saved: " + value;
+      success.hidden = false;
+    });
+  </script>
+</body>
+</html>
